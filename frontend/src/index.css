@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #ecfdf5;
+  --color-primary-100: #d1fae5;
+  --color-primary-200: #a7f3d0;
+  --color-primary-300: #6ee7b7;
+  --color-primary-400: #34d399;
+  --color-primary-500: #10b981;
+  --color-primary-600: #059669;
+  --color-primary-700: #047857;
+  --color-primary-800: #065f46;
+  --color-primary-900: #064e3b;
+  --color-primary-950: #022c22;
+  
+  --color-darkBg: #0b0f19;
+  --color-darkCard: #151c2c;
+  --color-darkBorder: #222f47;
+  
+  --font-sans: 'Outfit', 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 dark:bg-darkBg dark:text-gray-100 font-sans antialiased transition-colors duration-200;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-100 dark:bg-darkBg;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-primary-900 rounded-full hover:bg-slate-400 dark:hover:bg-primary-700 transition-colors;
+  }
+}
+
+/* Premium Animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+/* Custom card shadow and layout helpers */
+.glass-panel {
+  @apply bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder rounded-xl shadow-md dark:shadow-lg transition-all duration-200;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-400 to-emerald-600;
+}
+
+/* ==========================================================================
+   ADAPTIVE LIGHT / DARK THEME OVERRIDES FOR HARDCODED STYLES
+   ========================================================================== */
+
+/* 1. Backgrounds Override */
+.bg-darkBg {
+  background-color: #f8fafc !important; /* light slate background */
+}
+.dark .bg-darkBg {
+  background-color: #0b0f19 !important; /* deep dark background */
+}
+
+.bg-darkCard {
+  background-color: #ffffff !important; /* white card background */
+}
+.dark .bg-darkCard {
+  background-color: #151c2c !important; /* dark card background */
+}
+
+.bg-\[\#111827\] {
+  background-color: #f1f5f9 !important; /* light slate gray inputs */
+}
+.dark .bg-\[\#111827\] {
+  background-color: #111827 !important;
+}
+
+.bg-\[\#1a2333\] {
+  background-color: #f1f5f9 !important;
+}
+.dark .bg-\[\#1a2333\] {
+  background-color: #1a2333 !important;
+}
+
+.bg-slate-900 {
+  background-color: #f1f5f9 !important;
+}
+.dark .bg-slate-900 {
+  background-color: #0f172a !important;
+}
+
+/* 2. Borders Override */
+.border-darkBorder,
+.border-darkBorder\/70,
+.border-darkBorder\/50,
+.border-darkBorder\/30 {
+  border-color: #e2e8f0 !important;
+}
+.dark .border-darkBorder,
+.dark .border-darkBorder\/70,
+.dark .border-darkBorder\/50,
+.dark .border-darkBorder\/30 {
+  border-color: #222f47 !important;
+}
+
+/* 3. Global Text contrast helper inside cards & dashboard components */
+.glass-panel h1:not([class*="bg-"]),
+.glass-panel h2:not([class*="bg-"]),
+.glass-panel h3:not([class*="bg-"]),
+.glass-panel h4:not([class*="bg-"]),
+.glass-panel .text-white:not([class*="bg-"]):not(button):not(a),
+.glass-panel .text-gray-300:not([class*="bg-"]),
+.glass-panel td.text-white:not([class*="bg-"]),
+.glass-panel p.text-white:not([class*="bg-"]) {
+  color: #1e293b !important; /* slate-800 in light mode */
+}
+.dark .glass-panel h1,
+.dark .glass-panel h2,
+.dark .glass-panel h3,
+.dark .glass-panel h4,
+.dark .glass-panel .text-white,
+.dark .glass-panel .text-gray-300,
+.dark .glass-panel td.text-white,
+.dark .glass-panel p.text-white {
+  color: #ffffff !important; /* white in dark mode */
+}
+
+/* Muted text in light mode cards */
+.glass-panel p:not([class*="bg-"]):not([class*="text-"]),
+.glass-panel .text-gray-400,
+.glass-panel .text-gray-500,
+.glass-panel td:not([class*="bg-"]):not([class*="text-"]) {
+  color: #475569; /* slate-600 muted in light mode */
+}
+.dark .glass-panel p:not([class*="bg-"]):not([class*="text-"]),
+.dark .glass-panel .text-gray-400,
+.dark .glass-panel .text-gray-500,
+.dark .glass-panel td:not([class*="bg-"]):not([class*="text-"]) {
+  color: #9ca3af; /* standard gray in dark mode */
+}
+
+/* Select option texts */
+select option {
+  color: #1e293b !important;
+  background-color: #ffffff !important;
+}
+.dark select option {
+  color: #ffffff !important;
+  background-color: #111827 !important;
+}
+
+/* Force buttons and badges inside cards to retain their own text colors */
+.glass-panel button *,
+.glass-panel button,
+.glass-panel a *,
+.glass-panel a,
+.glass-panel .bg-emerald-600 *,
+.glass-panel .bg-emerald-500 *,
+.glass-panel .bg-blue-600 *,
+.glass-panel .bg-amber-600 *,
+.glass-panel .bg-red-600 *,
+.glass-panel .bg-rose-600 *,
+.glass-panel .bg-purple-600 *,
+.glass-panel .bg-violet-600 * {
+  color: inherit !important;
+}
+
+/* Ensure inputs text color is readable */
+input,
+textarea,
+select {
+  color: #1e293b !important;
+}
+.dark input,
+.dark textarea,
+.dark select {
+  color: #ffffff !important;
+}
+

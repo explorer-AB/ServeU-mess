@@ -1,0 +1,32 @@
+services:
+  # 1. Express Backend Service
+  - type: web
+    name: serveu-backend
+    env: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false # User configures in Render Dashboard
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: AI_SERVICE_URL
+        sync: false # User links to the AI Service URL below
+
+  # 2. FastAPI AI Service
+  - type: web
+    name: serveu-ai-service
+    env: docker
+    plan: free
+    rootDir: ai-service
+    envVars:
+      - key: PORT
+        value: 8000
